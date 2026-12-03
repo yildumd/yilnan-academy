@@ -16,12 +16,14 @@ const TIMETABLE = [
 
 const FAQ = [
   ['When do classes start?', `Enrolment opens in ${ENROLMENT.opens}. The first culinary classes start ${ENROLMENT.classesStart}, and Tech School classes from April 2027. Everyone who registers interest hears the exact dates first.`],
+  ['Is there an early-bird discount?', 'Yes. Enrol and pay your deposit by 31 January 2027 and you get 10% off the programme fee.'],
   ['Can I pay in instalments?', 'Yes. Pay half when you enrol to secure your place, and the balance when classes begin.'],
   ['Do I need any experience?', 'No. Our diplomas start from the basics. Short courses suit people who already cook and want one specific skill.'],
   ['What certificate do I get?', 'Every programme ends with a practical assessment and a Yilnan Academy certificate.'],
   ['Are ingredients included?', 'Yes. Ingredients for practical classes are included in culinary fees. Uniform requirements (chef jacket, apron, closed shoes) are shared at enrolment.'],
   ['Do I need a laptop for the Tech School?', 'For Software Development, yes. For AI Essentials, a laptop is best, but a smartphone is enough to start.'],
   ['Can I take both a culinary and a tech programme?', 'Yes. Culinary classes run in the day and tech classes in the evenings, so you can do both.'],
+  ['When does the School of Music open?', 'The School of Music is being planned now. Join the interest list and you will be the first to hear about dates, programmes and fees.'],
   ['Do you take part in the federal TVET programme?', 'We are working towards taking part. If TVET places become available at Yilnan Academy, we will announce them here.'],
 ]
 
@@ -31,16 +33,16 @@ export default function Admissions() {
       <PageHead
         crumbs={[{ label: 'Admissions' }]}
         eyebrow={`Enrolment opens ${ENROLMENT.opens}`}
-        title="Admissions and fees"
+        title={<>Admissions <em>and fees</em></>}
         lede="Everything you need to choose a programme, plan your week and hold a place."
       >
-        <div className="btn-row" style={{ marginTop: 26 }}>
-          <a className="btn btn-amber" href="#apply">Register interest</a>
+        <div className="btn-row" style={{ marginTop: 32 }}>
+          <a className="btn btn-primary" href="#apply">Register interest</a>
           <a className="btn btn-ghost" href="#fees">See all fees</a>
         </div>
       </PageHead>
 
-      <section className="section">
+      <section className="section light">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">How to join</span>
@@ -55,12 +57,12 @@ export default function Admissions() {
         </div>
       </section>
 
-      <section className="section tight" id="fees">
+      <section className="section" id="fees">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">Fees</span>
             <h2>Every programme and its fee.</h2>
-            <p className="lede">Fees are provisional until enrolment opens, and can be paid in two instalments.</p>
+            <p className="lede">Fees can be paid in two instalments. Early birds who pay a deposit by 31 January 2027 get 10% off.</p>
           </div>
           <div className="table-wrap">
             <table>
@@ -72,10 +74,10 @@ export default function Admissions() {
                   <tr key={p.slug}>
                     <td>
                       <Link to={`/programmes/${p.slug}`}>{p.title}</Link>
-                      {p.comingSoon && <small>Coming {p.comingSoon}</small>}
+                      {p.comingSoon && <small>{p.comingSoon === 'Planned' ? 'Planned' : `Coming ${p.comingSoon}`}</small>}
                       {p.saving && <small>{p.saving}</small>}
                     </td>
-                    <td><span className="school-tag">{SCHOOLS[p.school].short}</span></td>
+                    <td><span className="school-tag" data-school={p.school}>{SCHOOLS[p.school].short}</span></td>
                     <td>{p.duration}</td>
                     <td>{p.schedule}</td>
                     <td className="num">{formatFee(p.fee)}</td>
@@ -87,7 +89,7 @@ export default function Admissions() {
         </div>
       </section>
 
-      <section className="section tight" id="timetable">
+      <section className="section light" id="timetable">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">A week at the academy</span>
@@ -111,7 +113,7 @@ export default function Admissions() {
         </div>
       </section>
 
-      <section className="section tight">
+      <section className="section">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">Questions</span>
@@ -125,16 +127,16 @@ export default function Admissions() {
         </div>
       </section>
 
-      <section className="section" id="apply" style={{ background: 'var(--surface)', borderTop: '1px solid var(--line)' }}>
+      <section className="section light" id="apply">
         <div className="wrap enrol-grid">
           <div>
             <span className="eyebrow">Register interest</span>
-            <h2 style={{ marginTop: 14 }}>Hold a place for 2027.</h2>
+            <h2 style={{ marginTop: 16 }}>Hold a place <em>for 2027.</em></h2>
             <p className="lede" style={{ marginTop: 16 }}>
               Tell us which programme you want. We'll message you on WhatsApp when enrolment opens,
               and you'll hear about open days first.
             </p>
-            <div className="contact-list" style={{ marginTop: 28 }}>
+            <div className="contact-list" style={{ marginTop: 32 }}>
               <div className="contact-item"><span>WhatsApp and phone</span><b>{CONTACT.phoneDisplay}</b></div>
               <div className="contact-item"><span>Email</span><b>{CONTACT.email}</b></div>
             </div>

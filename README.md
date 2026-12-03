@@ -1,6 +1,8 @@
 # Yilnan Academy website
 
-React + Vite + React Router. Two schools: the School of Hospitality & Culinary Arts and the School of Technology.
+React + Vite + React Router. Three schools: Hospitality & Culinary Arts, Technology, and Music (opening later).
+
+Design: Fraunces headlines, Space Grotesk text, dark and light sections alternating. Brand colours and each school's colour are set at the top of `src/index.css`. Logo, favicons and school icons are in `public/brand/`.
 
 ## Run it on your computer
 
@@ -24,7 +26,7 @@ A fee of `null` shows "Announced soon". Change one programme in `programmes.js` 
 
 ## Pages
 
-`/` Home · `/culinary` · `/technology` · `/programmes/<name>` · `/admissions` · `/campus` · `/flavour-library` · `/about` · `/contact`
+`/` Home · `/culinary` · `/technology` · `/music` · `/programmes/<name>` · `/admissions` · `/campus` · `/flavour-library` · `/about` · `/contact`
 
 ## Deploy (GitHub + Vercel)
 

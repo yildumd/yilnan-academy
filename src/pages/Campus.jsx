@@ -25,11 +25,11 @@ export default function Campus() {
       <PageHead
         crumbs={[{ label: 'Campus' }]}
         eyebrow="Being built now"
-        title="Built from the ground up, in Rayfield."
+        title={<>Built from the ground up, <em>in Rayfield.</em></>}
         lede="Follow the academy from an old storeroom to a working training kitchen and lecture hall. We add new photos as the work moves."
       />
 
-      <section className="section">
+      <section className="section light">
         <div className="wrap build-log">
           {LOG.map((l) => (
             <div className="log-item" key={l.title}>
@@ -45,7 +45,7 @@ export default function Campus() {
         </div>
       </section>
 
-      <section className="section tight">
+      <section className="section">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">Inside the academy</span>
@@ -59,11 +59,11 @@ export default function Campus() {
         </div>
       </section>
 
-      <section className="section tight">
+      <section className="section light">
         <div className="wrap">
-        <div className="panel" style={{ display: 'grid', gap: 12 }}>
+        <div className="panel" style={{ display: 'grid', gap: 16 }}>
           <span className="eyebrow">Location</span>
-          <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)' }}>A quiet, secure part of Jos</h2>
+          <h2 style={{ fontSize: 'clamp(30px, 3.4vw, 44px)' }}>A quiet, secure part of Jos</h2>
           <p className="lede">
             The academy is in Mazaram Topp, Rayfield: a quiet residential area close to Government House, with
             neighbourhood security patrols. The academy itself is fenced and gated. Visits are welcome by appointment.
@@ -72,7 +72,7 @@ export default function Campus() {
         </div>
       </section>
 
-      <CtaBand title="Want to see it in person?" text="Register interest and we'll invite you to an open day once the building is ready." />
+      <CtaBand title={<>Want to see it <em>in person?</em></>} text="Register interest and we'll invite you to an open day once the building is ready." />
     </>
   )
 }

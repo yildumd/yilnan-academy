@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { SCHOOLS, programmeBySlug, programmesFor, formatFee } from '../data/programmes.js'
-import { ProgrammeTicket, CtaBand } from '../components/Bits.jsx'
+import { ProgrammeCard, CtaBand } from '../components/Bits.jsx'
 import NotFound from './NotFound.jsx'
 import './Programme.css'
 
@@ -10,50 +10,61 @@ export default function Programme() {
   if (!p) return <NotFound />
 
   const s = SCHOOLS[p.school]
-  const isTech = p.school === 'technology'
+  const planned = p.comingSoon === 'Planned'
   const related = programmesFor(p.school).filter((x) => x.slug !== p.slug).slice(0, 3)
   const applyLink = `/admissions?programme=${p.slug}#apply`
+  const early = typeof p.fee === 'number' ? Math.round(p.fee * 0.9) : null
+  const modules = p.modules.filter((m) => !m.startsWith('Planned outline'))
 
   return (
-    <>
-      <section className="prog-head">
+    <div data-school={p.school}>
+      <section className="prog-head glow">
         <div className="wrap">
-          <div className="crumbs">
-            <Link to="/">Home</Link> / <Link to={`/${p.school}`}>{s.short}</Link> / {p.title}
+          <div className="crumbs reveal d1">
+            <Link to="/">Home</Link> / <Link to={s.path}>{s.short}</Link> / {p.title}
           </div>
           <div className="prog-head-grid">
             <div>
-              <span className={`eyebrow${isTech ? ' tech' : ''}`}>
-                {p.comingSoon ? `Coming ${p.comingSoon}` : s.name}
+              <span className="eyebrow reveal d1">
+                {planned ? `${s.name} · planned` : p.comingSoon ? `Coming ${p.comingSoon}` : s.name}
               </span>
-              <h1>{p.title}</h1>
-              {p.subtitle && <p className="prog-sub">{p.subtitle}</p>}
-              <p className="lede">{p.summary}</p>
+              <h1 className="reveal d2">{p.title}</h1>
+              {p.subtitle && <p className="prog-sub reveal d2">{p.subtitle}</p>}
+              <p className="lede reveal d3">{p.summary}</p>
             </div>
-            <aside className="ticket prog-card" aria-label="Programme details">
-              <div className="no"><span>{s.short}</span><span>{p.flagship ? 'Flagship' : 'Programme'}</span></div>
+            <aside className="prog-card reveal d3" aria-label="Programme details">
+              <div className="pc-top">
+                <img src={`/brand/school-${p.school}.svg`} alt="" width="44" height="44" />
+                <span>{s.short}</span>
+                {p.flagship && <span className="pc-flag">Flagship</span>}
+              </div>
               <dl>
                 <div><dt>Duration</dt><dd>{p.duration}</dd></div>
                 <div><dt>Schedule</dt><dd>{p.schedule}</dd></div>
                 <div><dt>Class size</dt><dd>{p.classSize}</dd></div>
                 <div><dt>Starts</dt><dd>{p.comingSoon ? p.comingSoon : s.starts}</dd></div>
               </dl>
-              <div className="row"><span>Fee</span><span className={`fee${p.fee == null ? ' soon' : ''}`}>{formatFee(p.fee)}</span></div>
-              {p.saving && <p className="saving">{p.saving}</p>}
-              <Link className="btn btn-amber" to={applyLink}>
-                {p.comingSoon ? 'Join the waiting list' : 'Apply for this programme'}
+              <div className="pc-fee">
+                <span>Fee</span>
+                <b className={p.fee == null ? 'soon' : ''}>{formatFee(p.fee)}</b>
+              </div>
+              {early && <p className="pc-early">{formatFee(early)} for early birds who pay a deposit by 31 Jan 2027</p>}
+              {p.saving && <p className="pc-saving">{p.saving}</p>}
+              <Link className="btn btn-primary" to={applyLink}>
+                {p.comingSoon ? 'Join the interest list' : 'Apply for this programme'} <span className="arrow">→</span>
               </Link>
             </aside>
           </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section light">
         <div className="wrap prog-body">
           <div className="prog-main">
+            {planned && <p className="planned-note">This is a planned outline. Content, dates and fees may change before the School of Music opens.</p>}
             {p.terms ? (
               <>
-                <h2>What you'll learn, term by term</h2>
+                <h2>What you'll learn, <em>term by term</em></h2>
                 <div className="terms">
                   {p.terms.map((t) => (
                     <div className="term" key={t.name}>
@@ -68,30 +79,30 @@ export default function Programme() {
               <>
                 <h2>What you'll learn</h2>
                 <ol className="modules">
-                  {p.modules.map((m) => <li key={m}>{m}</li>)}
+                  {modules.map((m) => <li key={m}>{m}</li>)}
                 </ol>
               </>
             )}
           </div>
           <div className="prog-side">
             <div className="panel">
-              <span className={`eyebrow${isTech ? ' tech' : ''}`}>Who it's for</span>
-              <p style={{ marginTop: 10 }}>{p.forWho}</p>
+              <span className="eyebrow">Who it's for</span>
+              <p style={{ marginTop: 12 }}>{p.forWho}</p>
             </div>
             <div className="panel">
-              <span className={`eyebrow${isTech ? ' tech' : ''}`}>When you finish, you can</span>
-              <ul className={`ticks${isTech ? ' tech' : ''}`} style={{ marginTop: 14 }}>
+              <span className="eyebrow">When you finish, you can</span>
+              <ul className="ticks" style={{ marginTop: 16 }}>
                 {p.outcomes.map((o) => <li key={o}>{o}</li>)}
               </ul>
             </div>
             <div className="panel">
-              <span className={`eyebrow${isTech ? ' tech' : ''}`}>Every programme includes</span>
-              <ul className={`ticks${isTech ? ' tech' : ''}`} style={{ marginTop: 14 }}>
+              <span className="eyebrow">Every programme includes</span>
+              <ul className="ticks" style={{ marginTop: 16 }}>
                 <li>A practical final assessment</li>
                 <li>A Yilnan Academy certificate</li>
-                {isTech
-                  ? <li>A finished project for your portfolio</li>
-                  : <li>Ingredients for practical classes</li>}
+                {p.school === 'culinary'
+                  ? <li>Ingredients for practical classes</li>
+                  : <li>A finished project for your portfolio</li>}
               </ul>
             </div>
           </div>
@@ -99,20 +110,20 @@ export default function Programme() {
       </section>
 
       {related.length > 0 && (
-        <section className="section tight">
+        <section className="section">
           <div className="wrap">
             <div className="sec-head">
-              <span className={`eyebrow${isTech ? ' tech' : ''}`}>Also in the {s.short}</span>
+              <span className="eyebrow">Also in the {s.short}</span>
               <h2>Other programmes</h2>
             </div>
             <div className="rail">
-              {related.map((r, i) => <ProgrammeTicket key={r.slug} p={r} n={i + 1} />)}
+              {related.map((r) => <ProgrammeCard key={r.slug} p={r} />)}
             </div>
           </div>
         </section>
       )}
 
       <CtaBand />
-    </>
+    </div>
   )
 }

@@ -2,14 +2,26 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import './Header.css'
 
+const SCHOOL_NAV = [
+  { to: '/culinary', label: 'Culinary', school: 'culinary' },
+  { to: '/technology', label: 'Technology', school: 'technology' },
+  { to: '/music', label: 'Music', school: 'music' },
+]
 const NAV = [
-  { to: '/culinary', label: 'Culinary School' },
-  { to: '/technology', label: 'Tech School' },
+  { to: '/admissions', label: 'Admissions' },
   { to: '/campus', label: 'Campus' },
-  { to: '/flavour-library', label: 'Flavour Library' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
+
+export function Brand() {
+  return (
+    <Link className="brand" to="/" aria-label="Yilnan Academy home">
+      <img src="/brand/icon.svg" alt="" width="40" height="40" />
+      <span><b>Yilnan</b><small>ACADEMY</small></span>
+    </Link>
+  )
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -19,19 +31,19 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="wrap nav">
-        <Link className="brand" to="/" aria-label="Yilnan Academy home">
-          <span className="mark" aria-hidden="true">Y</span>
-          <span>
-            <b>Yilnan Academy</b>
-            <small>Culinary · Technology · Jos</small>
-          </span>
-        </Link>
+        <Brand />
 
         <nav className={`links${open ? ' open' : ''}`} id="main-nav" aria-label="Main">
+          {SCHOOL_NAV.map((item) => (
+            <NavLink key={item.to} to={item.to} className="school-link" data-school={item.school}>
+              <i aria-hidden="true" />{item.label}
+            </NavLink>
+          ))}
+          <span className="sep" aria-hidden="true" />
           {NAV.map((item) => (
             <NavLink key={item.to} to={item.to}>{item.label}</NavLink>
           ))}
-          <Link className="btn btn-amber" to="/admissions">Apply</Link>
+          <Link className="btn btn-primary nav-cta" to="/admissions#apply">Apply for 2027</Link>
         </nav>
 
         <button

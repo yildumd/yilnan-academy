@@ -12,11 +12,11 @@ const FIELDS = [
 
 export default function FlavourLibrary() {
   return (
-    <>
+    <div data-school="culinary">
       <PageHead
         crumbs={[{ label: 'Flavour Library' }]}
         eyebrow="The African Flavour Library"
-        title="Our food, written down properly."
+        title={<>Our food, <em>written down properly.</em></>}
         lede="African recipes mostly live in people's heads. Every dish our students perfect is documented to a standard anyone in the world can follow, and credited to the people who cook it."
       />
 
@@ -24,7 +24,7 @@ export default function FlavourLibrary() {
         <div className="wrap lib-grid">
           <div>
             <span className="eyebrow">Why it matters</span>
-            <h2 style={{ marginTop: 14 }}>The world can't cook what isn't written down.</h2>
+            <h2 style={{ marginTop: 16 }}>The world can't cook what <em>isn't written down.</em></h2>
             <p className="lede" style={{ marginTop: 16 }}>
               French, Italian and Japanese food have been measured and photographed for a century. Much of
               African cooking hasn't. The Flavour Library is our students' contribution: a growing, credited
@@ -60,7 +60,7 @@ export default function FlavourLibrary() {
         </div>
       </section>
 
-      <section className="section tight">
+      <section className="section light">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">What every entry records</span>
@@ -75,9 +75,9 @@ export default function FlavourLibrary() {
       </section>
 
       <CtaBand
-        title="Have a family recipe worth keeping?"
+        title={<>Have a family recipe <em>worth keeping?</em></>}
         text="Students build the library, but recipes can come from anyone. Register interest and tell us about your dish."
       />
-    </>
+    </div>
   )
 }

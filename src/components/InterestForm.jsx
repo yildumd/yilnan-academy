@@ -7,10 +7,11 @@ import { CONTACT, waLink } from '../data/site.js'
 export default function InterestForm() {
   const [params] = useSearchParams()
   const preselected = PROGRAMMES.find((p) => p.slug === params.get('programme'))
+  const SCHOOL_DEFAULT = { culinary: 'Professional Chef Diploma', technology: 'AI Essentials', music: 'School of Music (interest list)' }
   const [form, setForm] = useState({
     name: '',
     phone: '',
-    programme: preselected ? preselected.title : PROGRAMMES[0].title,
+    programme: preselected ? preselected.title : SCHOOL_DEFAULT[params.get('school')] || PROGRAMMES[0].title,
     when: 'As soon as possible',
     note: '',
   })
@@ -62,6 +63,10 @@ export default function InterestForm() {
           <optgroup label="Tech School">
             {PROGRAMMES.filter((p) => p.school === 'technology').map((p) => <option key={p.slug}>{p.title}</option>)}
           </optgroup>
+          <optgroup label="Music School (opening later)">
+            <option>School of Music (interest list)</option>
+            {PROGRAMMES.filter((p) => p.school === 'music').map((p) => <option key={p.slug}>{p.title}</option>)}
+          </optgroup>
           <option>Not sure yet</option>
         </select>
       </div>
@@ -79,14 +84,14 @@ export default function InterestForm() {
         <textarea id="f-note" value={form.note} onChange={set('note')} placeholder="Your experience, questions, or the best time to call" />
       </div>
       {error && <p className="err" role="alert">{error}</p>}
-      <button className="btn btn-amber" type="submit">Prepare my WhatsApp message</button>
+      <button className="btn btn-primary" type="submit">Prepare my WhatsApp message <span className="arrow">→</span></button>
 
       {message && (
         <div className="result" aria-live="polite">
           <p><b>Your message is ready.</b> Open WhatsApp and press send to reach us.</p>
           <pre>{message}</pre>
           <div className="btn-row">
-            <a className="btn btn-amber" href={waLink(message)} target="_blank" rel="noopener">Open WhatsApp</a>
+            <a className="btn btn-primary" href={waLink(message)} target="_blank" rel="noopener">Open WhatsApp</a>
             <button className="btn btn-ghost" type="button" onClick={copy}>{copied ? 'Copied' : 'Copy message'}</button>
           </div>
           <p className="note">If WhatsApp doesn't open, copy the message and send it to {CONTACT.phoneDisplay}.</p>

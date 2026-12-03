@@ -1,11 +1,14 @@
-.site-footer { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: env(safe-area-inset-bottom, 0px); font-size: 15px; }
-.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
-.foot-grid > * { display: grid; gap: 8px; align-content: start; min-width: 0; }
-.foot-grid span { font: 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.foot-grid a { text-decoration: none; color: var(--fg); }
-.foot-grid a:hover { color: var(--amber-text); }
-.foot-grid p { color: var(--muted); overflow-wrap: anywhere; }
-.foot-brand b { font: 800 20px var(--display); }
-.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; margin-top: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+.site-footer { background: var(--ink); border-top: 1px solid rgba(245, 244, 240, 0.12); padding-top: 76px; padding-bottom: env(safe-area-inset-bottom, 0px); overflow: hidden; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; margin-bottom: 56px; }
+.foot-grid > * { display: grid; gap: 11px; align-content: start; min-width: 0; }
+.foot-brand p { color: var(--muted); font-size: 15px; max-width: 32ch; margin-top: 10px; }
+.foot-grid h5 { margin: 0 0 6px; font: 600 12.5px var(--body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.foot-grid a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color 0.2s; overflow-wrap: anywhere; }
+.foot-grid a:hover { color: var(--fg); }
+.foot-grid > div > p { color: var(--faint); font-size: 14px; }
+.watermark { font-family: var(--display); font-size: clamp(48px, 11.2vw, 170px); line-height: 0.8; letter-spacing: -0.04em; color: rgba(245, 244, 240, 0.05); white-space: nowrap; user-select: none; }
+.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px 32px; margin-top: 24px; border-top: 1px solid rgba(245, 244, 240, 0.12); color: var(--faint); font-size: 13.5px; }
+.foot-base a { color: var(--muted); }
+.foot-base .tag { color: var(--star); }
+@media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
 @media (max-width: 460px) { .foot-grid { grid-template-columns: 1fr; } }

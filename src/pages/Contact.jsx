@@ -11,17 +11,17 @@ export default function Contact() {
       <PageHead
         crumbs={[{ label: 'Contact' }]}
         eyebrow="Contact"
-        title="Talk to us."
+        title={<>Talk to <em>us.</em></>}
         lede="WhatsApp is the fastest way to reach us. Visits are welcome by appointment."
       />
 
-      <section className="section">
+      <section className="section light">
         <div className="wrap enrol-grid">
           <div className="contact-list">
             <div className="contact-item">
               <span>WhatsApp and phone</span>
               <div className="copy-row"><b>{CONTACT.phoneDisplay}</b><CopyButton text={CONTACT.phoneDisplay} /></div>
-              <a className="btn btn-amber" style={{ marginTop: 10, justifySelf: 'start' }} href={waLink('Hello Yilnan Academy, I have a question.')} target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <a className="btn btn-primary" style={{ marginTop: 10, justifySelf: 'start' }} href={waLink('Hello Yilnan Academy, I have a question.')} target="_blank" rel="noopener">Chat on WhatsApp</a>
             </div>
             <div className="contact-item">
               <span>Email</span>
@@ -39,7 +39,7 @@ export default function Contact() {
           </div>
           <div>
             <span className="eyebrow">Register interest</span>
-            <h2 style={{ margin: '14px 0 20px', fontSize: 'clamp(26px, 3vw, 36px)' }}>Want a place in 2027?</h2>
+            <h2 style={{ margin: '16px 0 26px', fontSize: 'clamp(32px, 3.6vw, 48px)' }}>Want a place <em>in 2027?</em></h2>
             <InterestForm />
           </div>
         </div>

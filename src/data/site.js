@@ -9,7 +9,8 @@ export const CONTACT = {
 
 export const ENROLMENT = {
   opens: 'January 2027',
-  classesStart: 'after the 2027 general elections',
+  classesStart: 'in the first week of March 2027',
+  techStart: 'April 2027',
 }
 
 export const waLink = (text) =>

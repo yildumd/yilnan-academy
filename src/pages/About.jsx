@@ -8,25 +8,32 @@ export default function About() {
       <PageHead
         crumbs={[{ label: 'About' }]}
         eyebrow="About Yilnan Academy"
-        title="Africa's school of culinary intelligence, starting in Jos."
-        lede="We train cooks who can run a business, and technologists who understand real customers, under one roof."
+        title={<>Three schools, <em>one place</em> to learn a craft.</>}
+        lede="Yilnan Academy trains cooks who can run a business, technologists who understand real customers and, soon, musicians who can make a living from sound. All under one roof in Jos."
       />
 
-      <section className="section">
-        <div className="wrap about-grid">
-          <div className="panel">
-            <span className="eyebrow">Vision</span>
-            <h3 style={{ marginTop: 12, fontSize: 24 }}>To become Africa's first school of culinary intelligence, where African kitchens meet AI.</h3>
+      <section className="section light">
+        <div className="wrap">
+          <div className="about-grid">
+            <div className="panel">
+              <span className="eyebrow">Vision</span>
+              <h3>To become Africa's first school of culinary intelligence, where African kitchens meet AI, and a home for creative skills of every kind.</h3>
+            </div>
+            <div className="panel">
+              <span className="eyebrow">Mission</span>
+              <h3>To train young Nigerians into cooks, hospitality professionals, technologists, musicians and entrepreneurs who are at home in the kitchen, on the computer and in the studio.</h3>
+            </div>
           </div>
-          <div className="panel">
-            <span className="eyebrow">Mission</span>
-            <h3 style={{ marginTop: 12, fontSize: 24 }}>To train young Nigerians into cooks, hospitality professionals, technologists and food entrepreneurs who are at home in the kitchen and on the computer.</h3>
+          <div className="three-schools">
+            <Link to="/culinary"><img src="/brand/school-culinary.svg" alt="" /><b>Hospitality &amp; Culinary Arts</b><span>Professional cooking, pastry, bar and service.</span></Link>
+            <Link to="/technology"><img src="/brand/school-technology.svg" alt="" /><b>Technology</b><span>AI, software and digital media, in the evenings.</span></Link>
+            <Link to="/music"><img src="/brand/school-music.svg" alt="" /><b>Music</b><span>Production, performance and sound. Opening later.</span></Link>
           </div>
         </div>
       </section>
 
-      <section className="section tight">
-        <div className="wrap panel founder">
+      <section className="section">
+        <div className="wrap"><div className="panel founder">
           <div className="monogram" aria-hidden="true">YDJ</div>
           <div>
             <span className="eyebrow">Founder</span>
@@ -43,14 +50,14 @@ export default function About() {
               <span>Mixology tutor</span><span>Cert. Hospitality Management</span><span>B.Sc. Political Science</span><span>Software founder</span>
             </div>
           </div>
-        </div>
+        </div></div>
       </section>
 
-      <section className="section tight">
+      <section className="section light">
         <div className="wrap about-grid">
           <div>
             <span className="eyebrow">Part of Yilnan Global Concepts</span>
-            <h2 style={{ marginTop: 14 }}>Backed by a working software studio.</h2>
+            <h2 style={{ marginTop: 16 }}>Backed by a <em>working software studio.</em></h2>
           </div>
           <div>
             <p className="lede">

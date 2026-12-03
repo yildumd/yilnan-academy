@@ -17,6 +17,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="culinary" element={<School school="culinary" />} />
         <Route path="technology" element={<School school="technology" />} />
+        <Route path="music" element={<School school="music" />} />
         <Route path="programmes/:slug" element={<Programme />} />
         <Route path="admissions" element={<Admissions />} />
         <Route path="campus" element={<Campus />} />
