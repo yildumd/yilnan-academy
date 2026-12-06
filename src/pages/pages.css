@@ -132,3 +132,23 @@
 .three-schools span { color: var(--muted); font-size: 15px; }
 @media (max-width: 860px) { .about-grid, .three-schools { grid-template-columns: 1fr; } .three-schools a + a { padding-left: 0; border-left: 0; } }
 @media (max-width: 560px) { .founder { grid-template-columns: 1fr; } }
+
+/* Calendar */
+.cal-terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cal-term { border-radius: var(--radius); padding: 24px 26px; background: var(--sc); color: #fff; display: grid; gap: 6px; }
+.cal-term .eyebrow { color: rgba(255, 255, 255, 0.85); }
+.cal-term h3 { font-family: var(--display); font-weight: 400; font-size: 30px; }
+.cal-term small { opacity: 0.85; font-size: 14px; }
+.cal-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 56px); margin-top: 56px; align-items: start; }
+.cal-h { font-size: clamp(26px, 2.6vw, 34px); margin: 0 0 18px; }
+.cal-cols .cal-h:not(:first-child) { margin-top: 40px; }
+.cal-sub { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin: 28px 0 12px; color: var(--muted); }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.dl-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 10px; align-content: start; background: var(--surface); }
+.dl-card h3 { font-family: var(--display); font-weight: 400; font-size: 22px; }
+.dl-card h3 a { color: inherit; text-decoration: none; }
+.dl-card p { color: var(--muted); font-size: 15px; }
+.dl-card .btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 860px) { .cal-terms, .cal-cols { grid-template-columns: 1fr; } }
+.cal-cols > div { min-width: 0; }
+.cal-term { align-content: start; }

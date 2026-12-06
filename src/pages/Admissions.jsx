@@ -6,23 +6,22 @@ import InterestForm from '../components/InterestForm.jsx'
 import './pages.css'
 
 const TIMETABLE = [
-  { time: '9:00–12:00', what: 'Professional Chef Diploma and morning diplomas', detail: 'Practicals Mon, Wed, Fri · theory Tue, Thu', who: 'Up to 25' },
-  { time: '12:00–1:00', what: 'Break and clean-down', who: 'Everyone' },
-  { time: '1:00–4:00', what: '3-month diplomas', detail: 'Pastry, Bar & Mixology, Hospitality, afternoon African or Continental', who: 'Up to 15' },
-  { time: '4:00–5:00', what: 'Clean-down and dish photography for the Flavour Library', who: 'Students on duty' },
-  { time: '5:30–8:00', what: 'Tech School evening classes', detail: 'AI Essentials Tue and Thu · Software Development', who: 'Up to 15' },
-  { time: 'Saturday', what: 'Short courses and Software Development', detail: '9:00–3:00', who: 'Up to 20' },
+  { time: '9:00–12:30', what: 'African Cuisine (kitchen) · Software Development (hub)', detail: 'Mon to Thu', who: 'Up to 12 each' },
+  { time: '1:30–5:00', what: 'Continental Cuisine (kitchen) · AI Essentials day class or Culinary Technologist lab (hub)', detail: 'Mon to Thu', who: 'Up to 12 each' },
+  { time: '5:30–8:30', what: 'Pastry & Baking (kitchen) · AI Essentials evening class (hub)', detail: 'Mon to Thu', who: 'Up to 12 each' },
+  { time: 'Friday', what: 'Culinary theory in the hub: costing, menus, food safety, food photography', detail: 'African 9:00–12:30 · Continental 1:30–5:00', who: 'Your class' },
+  { time: 'Saturday', what: 'Masterclasses and short courses (mornings) · Bar & Mixology (1:30–5:30)', detail: 'Bar & Mixology from 6 March · masterclasses from 19 June', who: 'Up to 12' },
 ]
 
 const FAQ = [
-  ['When do classes start?', `Enrolment opens in ${ENROLMENT.opens}. The first culinary classes start ${ENROLMENT.classesStart}, and Tech School classes from April 2027. Everyone who registers interest hears the exact dates first.`],
-  ['Is there an early-bird discount?', 'Yes. Enrol and pay your deposit by 31 January 2027 and you get 10% off the programme fee.'],
+  ['When do classes start?', `Enrolment opens in ${ENROLMENT.opens}. The first culinary classes start ${ENROLMENT.classesStart}, and Tech School classes from 5 April 2027. Every start date is in the 2027 school calendar.`],
+  ['Is there an early-bird discount?', 'Yes. Pay a 50% deposit at least 4 weeks before your start date (31 January 2027 for March) and you get 10% off the programme fee.'],
   ['Can I pay in instalments?', 'Yes. Pay half when you enrol to secure your place, and the balance when classes begin.'],
-  ['Do I need any experience?', 'No. Our diplomas start from the basics. Short courses suit people who already cook and want one specific skill.'],
-  ['What certificate do I get?', 'Every programme ends with a practical assessment and a Yilnan Academy certificate.'],
+  ['Do I need any experience?', 'No. Our certificates start from the basics. Short courses suit people who already cook and want one specific skill.'],
+  ['What certificate do I get?', 'Every programme ends with a practical assessment and a Yilnan Academy Certificate of Completion. We are working towards accreditation; until then we do not call our courses diplomas.'],
   ['Are ingredients included?', 'Yes. Ingredients for practical classes are included in culinary fees. Uniform requirements (chef jacket, apron, closed shoes) are shared at enrolment.'],
   ['Do I need a laptop for the Tech School?', 'For Software Development, yes. For AI Essentials, a laptop is best, but a smartphone is enough to start.'],
-  ['Can I take both a culinary and a tech programme?', 'Yes. Culinary classes run in the day and tech classes in the evenings, so you can do both.'],
+  ['Can I take both a culinary and a tech programme?', 'Yes. The kitchen and the tech hub are separate rooms. For example, you can cook in the morning African class and take AI Essentials in the evening.'],
   ['When does the School of Music open?', 'The School of Music is being planned now. Join the interest list and you will be the first to hear about dates, programmes and fees.'],
   ['Do you take part in the federal TVET programme?', 'We are working towards taking part. If TVET places become available at Yilnan Academy, we will announce them here.'],
 ]
@@ -62,7 +61,7 @@ export default function Admissions() {
           <div className="sec-head">
             <span className="eyebrow">Fees</span>
             <h2>Every programme and its fee.</h2>
-            <p className="lede">Fees can be paid in two instalments. Early birds who pay a deposit by 31 January 2027 get 10% off.</p>
+            <p className="lede">Pay 50% to hold your place and the balance on your first day. Early birds who pay the deposit 4 weeks before their start date get 10% off.</p>
           </div>
           <div className="table-wrap">
             <table>
@@ -93,12 +92,12 @@ export default function Admissions() {
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">A week at the academy</span>
-            <h2>No more than 25 people cook at once.</h2>
-            <p className="lede">Groups are timed so everyone gets real time at a station, and you can take a culinary and a tech programme together.</p>
+            <h2>No more than 12 people cook at once.</h2>
+            <p className="lede">Two students per station, and the kitchen and hub run side by side. See the <a href="/calendar">2027 calendar</a> for every date.</p>
           </div>
           <div className="table-wrap">
             <table>
-              <thead><tr><th scope="col">Time</th><th scope="col">Monday to Friday</th><th scope="col">Class size</th></tr></thead>
+              <thead><tr><th scope="col">Time</th><th scope="col">What runs</th><th scope="col">Class size</th></tr></thead>
               <tbody>
                 {TIMETABLE.map((r) => (
                   <tr key={r.time}>

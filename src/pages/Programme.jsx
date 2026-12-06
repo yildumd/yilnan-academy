@@ -42,17 +42,22 @@ export default function Programme() {
                 <div><dt>Duration</dt><dd>{p.duration}</dd></div>
                 <div><dt>Schedule</dt><dd>{p.schedule}</dd></div>
                 <div><dt>Class size</dt><dd>{p.classSize}</dd></div>
-                <div><dt>Starts</dt><dd>{p.comingSoon ? p.comingSoon : s.starts}</dd></div>
+                <div><dt>Starts</dt><dd>{p.starts || p.comingSoon || s.starts}</dd></div>
               </dl>
               <div className="pc-fee">
                 <span>Fee</span>
                 <b className={p.fee == null ? 'soon' : ''}>{formatFee(p.fee)}</b>
               </div>
-              {early && <p className="pc-early">{formatFee(early)} for early birds who pay a deposit by 31 Jan 2027</p>}
+              {early && <p className="pc-early">{formatFee(early)} for early birds who pay a 50% deposit 4 weeks before their start date</p>}
               {p.saving && <p className="pc-saving">{p.saving}</p>}
               <Link className="btn btn-primary" to={applyLink}>
                 {p.comingSoon ? 'Join the interest list' : 'Apply for this programme'} <span className="arrow">→</span>
               </Link>
+              {p.downloads?.map((d) => (
+                <a key={d.href} className="btn btn-ghost pc-dl" href={d.href} download>
+                  Download {d.label.toLowerCase()} (PDF)
+                </a>
+              ))}
             </aside>
           </div>
         </div>
@@ -82,6 +87,20 @@ export default function Programme() {
                   {modules.map((m) => <li key={m}>{m}</li>)}
                 </ol>
               </>
+            )}
+            {p.downloads && (
+              <div className="dl-box">
+                <div>
+                  <span className="eyebrow">Full course outline</span>
+                  <p>Every week, every {p.school === 'culinary' ? 'recipe' : 'project'}, how you are assessed, start dates and what to bring.</p>
+                </div>
+                <div className="dl-links">
+                  {p.downloads.map((d) => (
+                    <a key={d.href} className="btn btn-dark" href={d.href} download>{d.label} (PDF)</a>
+                  ))}
+                  <Link className="btn btn-ghost" to="/calendar">School calendar 2027</Link>
+                </div>
+              </div>
             )}
           </div>
           <div className="prog-side">

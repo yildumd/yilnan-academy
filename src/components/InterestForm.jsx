@@ -7,7 +7,7 @@ import { CONTACT, waLink } from '../data/site.js'
 export default function InterestForm() {
   const [params] = useSearchParams()
   const preselected = PROGRAMMES.find((p) => p.slug === params.get('programme'))
-  const SCHOOL_DEFAULT = { culinary: 'Professional Chef Diploma', technology: 'AI Essentials', music: 'School of Music (interest list)' }
+  const SCHOOL_DEFAULT = { culinary: 'Professional Chef Programme', technology: 'AI Essentials', music: 'School of Music (interest list)' }
   const [form, setForm] = useState({
     name: '',
     phone: '',

@@ -23,6 +23,10 @@
 .pc-fee b.soon { font-family: var(--body); font-size: 17px; font-weight: 600; color: var(--muted); }
 .pc-early, .pc-saving { font-size: 14px; color: var(--sc-soft); font-weight: 600; }
 .prog-card .btn { width: 100%; }
+.pc-dl { font-size: 14px; }
+.dl-box { margin-top: 36px; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; display: grid; gap: 18px; background: var(--surface); }
+.dl-box p { margin-top: 10px; }
+.dl-links { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .prog-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
 .prog-main h2 { font-size: clamp(32px, 3.6vw, 46px); margin-bottom: 30px; }

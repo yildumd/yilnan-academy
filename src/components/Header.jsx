@@ -9,6 +9,7 @@ const SCHOOL_NAV = [
 ]
 const NAV = [
   { to: '/admissions', label: 'Admissions' },
+  { to: '/calendar', label: 'Calendar' },
   { to: '/campus', label: 'Campus' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },

@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/programmes/professional-chef-diploma", "destination": "/programmes/professional-chef-programme", "permanent": true },
+    { "source": "/programmes/african-cuisine-diploma", "destination": "/programmes/african-cuisine", "permanent": true },
+    { "source": "/programmes/continental-cuisine-diploma", "destination": "/programmes/continental-cuisine", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/((?!downloads/).*)", "destination": "/index.html" }]
 }

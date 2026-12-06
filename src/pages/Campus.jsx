@@ -7,12 +7,12 @@ const LOG = [
   { when: 'Demolition', title: 'Opening up old walls', text: 'Cracked, damp walls were taken down so the new rooms could be laid out properly.', img: '/img/demolition.jpg', alt: 'A worker breaking open an old weathered wall', status: 'Done' },
   { when: 'October 2026', title: 'New walls and lintels', text: 'New blockwork and lintels are up for the hall, office, waiting and changing room, and toilets, all self-funded.', img: '/img/walls-up.jpg', alt: 'The new academy walls with lintels cast over the window openings', status: 'Done' },
   { when: 'Next', title: 'Roof, plaster, ceiling and floors', text: 'Roofing, plastering, PVC ceiling, toilets, wiring and tiling, followed by the training kitchen and power backup.', img: '/img/hall-in-progress.jpg', alt: 'Inside the hall under construction, with new walls and timber supports', status: 'Next' },
-  { when: 'Opening 2027', title: 'The finished training kitchen', text: 'Stainless cooking stations in front, the lecture area behind the partition. This is an artist’s impression of the finished space.', img: '/img/kitchen-render.jpg', alt: 'Artist’s impression of the finished Yilnan Academy training kitchen and lecture area', status: 'Next' },
+  { when: 'Opening 2027', title: 'The finished training kitchen', text: 'Stainless cooking stations in front, the hub behind the glass partition. This is an artist’s impression of the finished space.', img: '/img/kitchen-render.jpg', alt: 'Artist’s impression of the finished Yilnan Academy training kitchen and lecture area', status: 'Next' },
 ]
 
 const SPACES = [
-  ['Training kitchen', '6 cooking stations, so about 4 students share each one.'],
-  ['Lecture hall', 'Seats up to 50, with a screen for demonstrations and tech classes.'],
+  ['Training kitchen', '6 cooking stations, 2 students at each, so up to 12 cook at once.'],
+  ['The hub', '12 laptop seats, or 20 chairs for theory, with a screen for demonstrations and tech classes.'],
   ['Bar station', 'For Bar & Mixology and events.'],
   ['Office and admissions', 'Where you enrol, pay and ask questions.'],
   ['Changing room', 'Change into chef whites before class.'],
@@ -26,7 +26,7 @@ export default function Campus() {
         crumbs={[{ label: 'Campus' }]}
         eyebrow="Being built now"
         title={<>Built from the ground up, <em>in Rayfield.</em></>}
-        lede="Follow the academy from an old storeroom to a working training kitchen and lecture hall. We add new photos as the work moves."
+        lede="Follow the academy from an old storeroom to a working training kitchen and tech hub. We add new photos as the work moves."
       />
 
       <section className="section light">

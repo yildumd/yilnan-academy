@@ -22,6 +22,7 @@ export default function Footer() {
           <nav aria-label="Academy">
             <h5>Academy</h5>
             <Link to="/admissions">Admissions &amp; fees</Link>
+            <Link to="/calendar">Calendar &amp; course outlines</Link>
             <Link to="/campus">Campus</Link>
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>

@@ -17,7 +17,7 @@ const STEPS = [
 ]
 
 export default function Home() {
-  const flagship = programmeBySlug('professional-chef-diploma')
+  const flagship = programmeBySlug('professional-chef-programme')
   const early = Math.round(flagship.fee * 0.9)
 
   return (
@@ -101,7 +101,7 @@ export default function Home() {
           <div>
             <span className="eyebrow">Flagship programme</span>
             <h2 style={{ margin: '16px 0 12px' }}>{flagship.title}</h2>
-            <p className="muted">{flagship.subtitle} cuisine · {flagship.duration} · {flagship.schedule}</p>
+            <p className="muted">{flagship.subtitle} · {flagship.duration} · {flagship.schedule}</p>
             <div className="price">
               <b>{formatFee(flagship.fee)}</b>
               <span className="muted">or two instalments</span>
@@ -127,7 +127,7 @@ export default function Home() {
           <div className="shots3">
             <figure className="shot"><img src="/img/storeroom-before.jpg" alt="The old storeroom before work began" loading="lazy" /><figcaption><b>Before</b>The old storeroom, ready to be reimagined.</figcaption></figure>
             <figure className="shot"><img src="/img/walls-up.jpg" alt="New walls with lintels cast" loading="lazy" /><figcaption><b>Now</b>New walls and lintels up, all self-funded.</figcaption></figure>
-            <figure className="shot"><img src="/img/hall-in-progress.jpg" alt="The lecture hall in progress" loading="lazy" /><figcaption><b>Next</b>The lecture hall and teaching kitchen, ready for March 2027.</figcaption></figure>
+            <figure className="shot"><img src="/img/hall-in-progress.jpg" alt="The hub in progress" loading="lazy" /><figcaption><b>Next</b>The hub and teaching kitchen, ready for March 2027.</figcaption></figure>
           </div>
           <Link className="btn btn-ghost" to="/campus" style={{ marginTop: 36 }}>Follow the build <span className="arrow">→</span></Link>
         </div>
@@ -138,7 +138,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head split">
             <div><span className="eyebrow">Admissions</span><h2 style={{ marginTop: 16 }}>Four steps to your place in the first class.</h2></div>
-            <p>Places are limited by kitchen stations and class sizes. Early birds who pay a deposit by 31 January 2027 save 10%.</p>
+            <p>Places are limited by kitchen stations and class sizes. Early birds who pay a 50% deposit by 31 January 2027 save 10%.</p>
           </div>
           <div className="big-steps">
             {STEPS.map((s, i) => (

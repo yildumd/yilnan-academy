@@ -30,7 +30,7 @@ export default function School({ school }) {
             <p className="lede reveal d3">{s.tagline} {s.intro}</p>
             <div className="pills reveal d3">
               <span>{s.schedule}</span>
-              <span>{school === 'culinary' ? 'About 4 students per station' : school === 'technology' ? 'Up to 15 per class' : 'Small groups'}</span>
+              <span>{school === 'culinary' ? '2 students per station' : school === 'technology' ? 'Up to 12 per class' : 'Small groups'}</span>
             </div>
             <div className="btn-row reveal d4" style={{ marginTop: 32 }}>
               <Link className="btn btn-primary" to={`/admissions?school=${school}#apply`}>
@@ -159,9 +159,9 @@ export default function School({ school }) {
 // Three ways to study cooking, side by side.
 function CulinaryPaths() {
   const paths = [
-    { p: programmeBySlug('african-cuisine-diploma'), label: 'Just the African kitchen' },
-    { p: programmeBySlug('continental-cuisine-diploma'), label: 'Just the continental kitchen' },
-    { p: programmeBySlug('professional-chef-diploma'), label: 'Both, with a final project', best: true },
+    { p: programmeBySlug('african-cuisine'), label: 'Just the African kitchen' },
+    { p: programmeBySlug('continental-cuisine'), label: 'Just the continental kitchen' },
+    { p: programmeBySlug('professional-chef-programme'), label: 'Both kitchens', best: true },
   ]
   return (
     <section className="section">
@@ -169,7 +169,7 @@ function CulinaryPaths() {
         <div className="sec-head">
           <span className="eyebrow">Choose your path</span>
           <h2>African, continental, <em>or both.</em></h2>
-          <p className="lede">Take one 3-month diploma, or both kitchens in the 6-month Professional Chef Diploma.</p>
+          <p className="lede">Take one 12-week certificate, or both kitchens in the Professional Chef Programme.</p>
         </div>
         <div className="paths">
           {paths.map(({ p, label, best }) => (
